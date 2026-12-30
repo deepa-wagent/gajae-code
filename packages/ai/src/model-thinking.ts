@@ -1379,8 +1379,8 @@ function isOfficialGoogleApiBase(baseUrl: string | undefined): boolean {
 	} catch {
 		return false;
 	}
+	if (!url) return false;
 	if (
-		!url ||
 		url.protocol !== "https:" ||
 		url.host !== GOOGLE_OFFICIAL_HOST ||
 		url.username ||
@@ -1390,7 +1390,8 @@ function isOfficialGoogleApiBase(baseUrl: string | undefined): boolean {
 	) {
 		return false;
 	}
-	return url.pathname.replace(/\/+$/, "") === GOOGLE_OFFICIAL_API_PATH;
+	const apiPath = url.pathname.replace(/\/+$/, "");
+	return apiPath === GOOGLE_OFFICIAL_API_PATH || apiPath === "/v1";
 }
 
 /**
@@ -1408,10 +1409,7 @@ export function modelSupportsVideoInput(model: ApiModel<Api> | null | undefined)
  * this route is not verified against an official video-input contract.
  * https://ai.google.dev/gemini-api/docs/video-understanding
  */
-export function modelSupportsInlineVideo(
-	model: ApiModel<Api> | null | undefined,
-	resolvedBaseUrl?: string,
-): boolean {
+export function modelSupportsInlineVideo(model: ApiModel<Api> | null | undefined, resolvedBaseUrl?: string): boolean {
 	if (!model || !modelSupportsVideoInput(model)) return false;
 	if (model.wireModelId !== undefined && model.wireModelId !== model.id) return false;
 	const verifiedRoute =

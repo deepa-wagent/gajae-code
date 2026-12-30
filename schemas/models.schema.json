@@ -539,7 +539,8 @@
 										"enum": [
 											"text",
 											"image",
-											"audio"
+											"audio",
+											"video"
 										]
 									}
 								},
@@ -991,7 +992,8 @@
 										"enum": [
 											"text",
 											"image",
-											"audio"
+											"audio",
+											"video"
 										]
 									}
 								},
